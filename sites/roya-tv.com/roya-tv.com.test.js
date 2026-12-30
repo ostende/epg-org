@@ -3,23 +3,25 @@ const fs = require('fs')
 const path = require('path')
 const dayjs = require('dayjs')
 const utc = require('dayjs/plugin/utc')
+const timezone = require('dayjs/plugin/timezone')
 const customParseFormat = require('dayjs/plugin/customParseFormat')
 dayjs.extend(customParseFormat)
 dayjs.extend(utc)
+dayjs.extend(timezone)
 
 const channel = { site_id: '3' }
 const date = dayjs.utc('2025-08-13', 'YYYY-MM-DD').startOf('d')
 
 it('can generate valid url for today', () => {
-  const date = dayjs.utc().startOf('d')
-  expect(url({ date })).toBe(
+  const ammanToday = dayjs.utc(dayjs().tz('Asia/Amman').format('YYYY-MM-DD'))
+  expect(url({ date: ammanToday })).toBe(
     'https://backend.roya.tv/api/v01/channels/schedule-pagination?day_number=0'
   )
 })
 
 it('can generate valid url for tomorrow', () => {
-  const date = dayjs.utc().startOf('d').add(1, 'd')
-  expect(url({ date })).toBe(
+  const ammanTomorrow = dayjs.utc(dayjs().tz('Asia/Amman').format('YYYY-MM-DD')).add(1, 'd')
+  expect(url({ date: ammanTomorrow })).toBe(
     'https://backend.roya.tv/api/v01/channels/schedule-pagination?day_number=1'
   )
 })
