@@ -2,6 +2,8 @@ import { Collection, Dictionary } from '@freearhey/core'
 import { DATA_DIR } from './constants'
 import cliProgress from 'cli-progress'
 import * as sdk from '@iptv-org/sdk'
+import fs from 'node:fs'
+import path from 'node:path'
 
 const data = {
   channelsKeyById: new Dictionary<sdk.Models.Channel>(),
@@ -15,7 +17,10 @@ interface SearchIndex {
 
 let searchIndex: SearchIndex
 
-async function loadData() {
+async function loadData(options: { includeSearch?: boolean } = {}) {
+  const { includeSearch = true } = options
+  if (!fs.existsSync(path.join(DATA_DIR, 'channels.json'))) return
+
   const dataManager = new sdk.DataManager({ dataDir: DATA_DIR })
   await dataManager.loadFromDisk()
   dataManager.processData()
@@ -26,8 +31,10 @@ async function loadData() {
   data.feedsKeyByStreamId = feeds.keyBy((feed: sdk.Models.Feed) => feed.getStreamId())
   data.feedsGroupedByChannelId = feeds.groupBy((feed: sdk.Models.Feed) => feed.channel)
 
-  const searchableData = channels.map((channel: sdk.Models.Channel) => channel.getSearchable())
-  searchIndex = sdk.SearchEngine.createIndex<sdk.Types.ChannelSearchableData>(searchableData.all())
+  if (includeSearch) {
+    const searchableData = channels.map((channel: sdk.Models.Channel) => channel.getSearchable())
+    searchIndex = sdk.SearchEngine.createIndex<sdk.Types.ChannelSearchableData>(searchableData.all())
+  }
 }
 
 async function downloadData() {

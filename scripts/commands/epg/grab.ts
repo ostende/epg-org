@@ -13,6 +13,7 @@ import { SITES_DIR } from '../../constants'
 import { data, loadData } from '../../api'
 import dayjs, { Dayjs } from 'dayjs'
 import merge from 'lodash.merge'
+import os from 'node:os'
 import path from 'path'
 import {
   parseBooleanOrString,
@@ -214,8 +215,11 @@ async function main() {
 
   logger.info(`found ${channelsFromXML.count()} channel(s)`)
 
-  logger.info('loading api data...')
-  await loadData()
+  const lowMemDevice = os.totalmem() < 3 * 1024 * 1024 * 1024
+  if (process.env.EPG_SKIP_API_DATA !== '1' && (!lowMemDevice || process.env.EPG_LOAD_API_DATA === '1')) {
+    logger.info('loading api data...')
+    await loadData({ includeSearch: false })
+  }
 
   logger.info('creating queue...')
   const queue = new Collection<QueueItem>()

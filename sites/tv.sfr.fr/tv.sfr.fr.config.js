@@ -54,12 +54,19 @@ module.exports = {
   }
 }
 
+let cachedContent = null
+let cachedEpg = null
+
 function parseItems(content, channel) {
   try {
-    const data = JSON.parse(content)
-    if (!data || !data.epg || !Array.isArray(data.epg[channel.site_id])) return []
+    if (content !== cachedContent) {
+      const data = JSON.parse(content)
+      cachedContent = content
+      cachedEpg = data && data.epg ? data.epg : null
+    }
+    if (!cachedEpg || !Array.isArray(cachedEpg[channel.site_id])) return []
 
-    return data.epg[channel.site_id]
+    return cachedEpg[channel.site_id]
   } catch {
     return []
   }
