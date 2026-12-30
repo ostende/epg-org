@@ -2,7 +2,7 @@
 <channels>
   <channel site="snrt.ma" site_id="1208" lang="ar" xmltv_id="AlAoula.ma@SD">Al Aoula</channel>
   <channel site="snrt.ma" site_id="4069" lang="ar" xmltv_id="LaayouneTV.ma@SD">Laâyoune</channel>
-  <channel site="snrt.ma" site_id="4070" lang="ar" xmltv_id="Arryadia.ma@HD">Arryadia</channel>
+  <!-- Arryadia (node/4070) currently serves stale Sept 2026 dates on snrt.ma; live EPG provided by tv.sfr.fr -->
   <channel site="snrt.ma" site_id="4071" lang="ar" xmltv_id="Athaqafia.ma@SD">Athaqafia</channel>
   <channel site="snrt.ma" site_id="4072" lang="ar" xmltv_id="AlMaghribia.ma@SD">Almaghribia</channel>
   <channel site="snrt.ma" site_id="4073" lang="ar" xmltv_id="Assadissa.ma@SD">Assadissa</channel>
